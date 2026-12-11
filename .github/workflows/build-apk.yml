@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Setup Java 17
+      - name: Setup Java
         uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -29,14 +29,28 @@ jobs:
           mkdir -p source
           unzip -o dristy-sip-calling.zip -d source
 
-      - name: Accept Android Licenses
+      - name: Locate Android SDK Manager
         run: |
-          yes | sdkmanager --licenses || true
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)
 
-      - name: Install Android SDK 36.1
+          if [ -z "$SDKMANAGER" ]; then
+            echo "sdkmanager not found!"
+            exit 1
+          fi
+
+          echo "Found: $SDKMANAGER"
+          echo "SDKMANAGER=$SDKMANAGER" >> $GITHUB_ENV
+          echo "$(dirname "$SDKMANAGER")" >> $GITHUB_PATH
+
+      - name: Accept Licenses
         run: |
-          sdkmanager "platforms;android-36.1"
-          sdkmanager "build-tools;36.0.0"
+          yes | "$SDKMANAGER" --licenses || true
+
+      - name: Install Android SDK
+        run: |
+          "$SDKMANAGER" "platforms;android-36.1"
+          "$SDKMANAGER" "build-tools;36.0.0"
 
       - name: Build APK
         working-directory: source
