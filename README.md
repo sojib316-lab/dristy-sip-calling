@@ -2,19 +2,22 @@
 
 # 📞 Dristy SIP Calling
 
-### A native Android SIP calling app — built and delivered automatically with GitHub Actions.
+### Simple. Fast. Connected.
 
-Make SIP voice calls from your Android phone with a clean, purpose-built dialer experience, and grab a fresh APK from every build without setting up a local Android toolchain.
+**A lightweight, native Android SIP softphone** with real VoIP calling, multi-account management, contacts and call history — built with Kotlin, Jetpack Compose and the Linphone SDK.
 
 <br />
 
-[![Android](https://img.shields.io/badge/Android-App-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#download-the-apk)
-[![SIP](https://img.shields.io/badge/SIP-Voice%20Calling-0ea5e9?style=for-the-badge)](#features)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#download)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](#tech-stack)
+[![SIP](https://img.shields.io/badge/SIP-Linphone%20SDK-0ea5e9?style=for-the-badge)](#features)
 [![Build APK](https://img.shields.io/github/actions/workflow/status/sojib316-lab/dristy-sip-calling/build-apk.yml?style=for-the-badge&label=APK%20Build)](https://github.com/sojib316-lab/dristy-sip-calling/actions/workflows/build-apk.yml)
+[![Latest Release](https://img.shields.io/github/v/release/sojib316-lab/dristy-sip-calling?style=for-the-badge&color=22c55e)](https://github.com/sojib316-lab/dristy-sip-calling/releases/latest)
 [![GitHub stars](https://img.shields.io/github/stars/sojib316-lab/dristy-sip-calling?style=for-the-badge&color=f59e0b)](https://github.com/sojib316-lab/dristy-sip-calling/stargazers)
-[![Last commit](https://img.shields.io/github/last-commit/sojib316-lab/dristy-sip-calling?style=for-the-badge&color=8b5cf6)](https://github.com/sojib316-lab/dristy-sip-calling/commits/main)
 
-**[Download the APK](#download-the-apk) · [Features](#features) · [Build It Yourself](#build-it-yourself) · [How the Build Works](#how-the-build-works)**
+### [⬇️ Download the APK](https://github.com/sojib316-lab/dristy-sip-calling/releases/latest)
+
+**[Features](#features) · [Download](#download) · [Getting Started](#getting-started) · [Build It Yourself](#build-it-yourself) · [Tech Stack](#tech-stack)**
 
 </div>
 
@@ -24,52 +27,44 @@ Make SIP voice calls from your Android phone with a clean, purpose-built dialer 
 
 | | Feature | Details |
 |---|---|---|
-| 📞 | **SIP voice calling** | A native Android app built around SIP calling |
-| 🤖 | **Automatic APK builds** | Every update to the source package triggers a fresh GitHub Actions build |
-| 📦 | **Ready-to-install artifact** | Download the built APK straight from the Actions run — no Android Studio needed |
-| ☕ | **Modern toolchain** | Built with JDK 17 (Temurin) and the latest Android SDK |
-| 🔁 | **One-click rebuilds** | Trigger a new build manually any time from the Actions tab |
+| 📞 | **Real SIP voice calling** | Native SIP signaling & audio powered by the Linphone SDK (`5.3.77`) |
+| 👥 | **Multi-account support** | Register and manage multiple SIP accounts in one app |
+| 🔀 | **UDP / TCP / TLS transports** | Optional proxy & outbound proxy, STUN/ICE NAT traversal |
+| 🔄 | **Auto re-registration** | Reconnects automatically when your network changes (Wi-Fi ⇄ mobile data) |
+| 🔐 | **Encrypted credentials** | SIP passwords encrypted at rest with Android Keystore AES-256-GCM |
+| 🛡️ | **Secure media** | Strict TLS certificate verification, configurable SRTP / DTLS encryption |
+| 🎧 | **Full in-call controls** | Mute, hold/resume, DTMF keypad, earpiece / speaker / headset / Bluetooth routing |
+| 📇 | **Contacts & favourites** | Android contacts integration plus manual in-app SIP contacts |
+| 🕘 | **Searchable call history** | Incoming, outgoing, missed, rejected and failed calls |
+| 🔔 | **Background incoming calls** | Optional foreground SIP service keeps you reachable, with full-screen incoming call alerts |
+| 🎨 | **Modern Material 3 UI** | Dialer, recents, contacts, favourites, accounts and settings — all in Jetpack Compose |
 
 ---
 
-## 📥 Download the APK
+## 📥 Download
 
-No local setup required — the APK is built for you in the cloud:
+1. Go to the **[latest release](https://github.com/sojib316-lab/dristy-sip-calling/releases/latest)**.
+2. Download **`Dristy-SIP-Calling.apk`**.
+3. Install it on your Android phone (**Android 8.0 / API 26 or newer**). Android may ask you to allow installs from your browser or file manager the first time.
 
-1. Open the **[Actions tab](https://github.com/sojib316-lab/dristy-sip-calling/actions/workflows/build-apk.yml)** of this repository.
-2. Click the latest successful **Dristy SIP APK Builder** run.
-3. Download the **`Dristy-SIP-Calling-APK`** artifact.
-4. Unzip it, transfer `app-debug.apk` to your phone, and install it.
+> This is a **debug build** signed with a debug keystore — ideal for testing and personal use.
 
-> **Note:** This is a **debug build**, signed with a debug keystore — perfect for testing and personal use. Android may ask you to allow installing apps from your browser or file manager the first time.
+Every push automatically builds a fresh APK with GitHub Actions and publishes it as a new release, so the download above is always the latest version. ✅
 
 ---
 
-## 🔄 How the Build Works
+## 🚀 Getting Started
 
-```text
-Push updated source ZIP
-        │
-        ▼
-GitHub Actions starts automatically
-        │
-        ▼
-JDK 17 + Android SDK set up in the cloud
-        │
-        ▼
-Gradle builds the debug APK  (./gradlew :app:assembleDebug)
-        │
-        ▼
-APK uploaded as the "Dristy-SIP-Calling-APK" artifact  ✅
-```
-
-The workflow also runs on demand — use **Run workflow** in the Actions tab whenever you want a fresh build.
+1. Launch **Dristy SIP Calling** and tap **Add SIP Account** (or **Settings → SIP Accounts → +**).
+2. Enter your SIP **username**, **password**, **domain/server** (e.g. Asterisk, FreeSWITCH, Kamailio, or a `sip.linphone.org` account), **port** (`5060` for UDP/TCP, `5061` for TLS) and **transport**.
+3. Tap **Save & Register** — the status pill on the Dialer turns green (**Registered**) when you're connected.
+4. Dial an extension (e.g. `1002`) or a full SIP URI (e.g. `sip:echo@example.com`) and tap the green **Call** button. 🎉
 
 ---
 
 ## 🛠️ Build It Yourself
 
-Prefer building locally? You will need **JDK 17** and the **Android SDK**.
+You will need **JDK 17** and the **Android SDK**. The app source is packaged in `dristy-sip-calling.zip`:
 
 ```bash
 # 1. Clone the repository
@@ -86,24 +81,34 @@ chmod +x gradlew
 ./gradlew :app:assembleDebug
 ```
 
-Your APK will be waiting at:
+Output APK: `source/app/build/outputs/apk/debug/app-debug.apk`
 
-```text
-source/app/build/outputs/apk/debug/app-debug.apk
+Run the tests with:
+
+```bash
+./gradlew :app:testDebugUnitTest
 ```
+
+> The Linphone Android SDK (`org.linphone:linphone-sdk-android:5.3.77`) is resolved from Belledonne Communications' Maven repository, already configured in `settings.gradle.kts`. Internet access is needed on the first Gradle sync.
 
 ---
 
-## 📁 Repository Structure
+## 🧰 Tech Stack
 
-```text
-dristy-sip-calling/
-├── dristy-sip-calling.zip        # Android app source package
-├── .github/
-│   └── workflows/
-│       └── build-apk.yml         # Automated APK build pipeline
-└── README.md
-```
+- **Language & UI:** Kotlin, Jetpack Compose, Material 3
+- **SIP engine:** Liblinphone (`org.linphone:linphone-sdk-android:5.3.77`)
+- **Telecom:** Jetpack Core-Telecom (`androidx.core:core-telecom`)
+- **Storage:** Room database (accounts, call history, contacts, settings)
+- **Security:** Android Keystore AES-256-GCM password encryption
+- **CI/CD:** GitHub Actions — automatic APK build & release on every push
+- **Minimum Android:** 8.0 (API 26) · **Target SDK:** 36 · **Version:** 1.0.0
+
+---
+
+## ⚠️ Known Limitations
+
+- If you **force-stop** the app from Android Settings, incoming SIP calls cannot wake it — this is an Android platform limitation. Server-side push (FCM + a SIP push gateway such as Flexisip) would be required to change that.
+- Keep **Keep Background SIP Service Active** enabled in Settings for reliable incoming calls while the app is backgrounded.
 
 ---
 
