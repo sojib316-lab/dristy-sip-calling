@@ -1,0 +1,46 @@
+name: Dristy SIP APK Builder
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'dristy-sip-calling.zip'
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          mkdir -p source
+          unzip -o dristy-sip-calling.zip -d source
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build APK
+        working-directory: source
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dristy-SIP-Calling-APK
+          path: source/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
