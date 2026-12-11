@@ -31,19 +31,14 @@ jobs:
 
       - name: Locate Android SDK Manager
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
           SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)
-
           if [ -z "$SDKMANAGER" ]; then
-            echo "sdkmanager not found!"
+            echo "sdkmanager not found"
             exit 1
           fi
+          echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
 
-          echo "Found: $SDKMANAGER"
-          echo "SDKMANAGER=$SDKMANAGER" >> $GITHUB_ENV
-          echo "$(dirname "$SDKMANAGER")" >> $GITHUB_PATH
-
-      - name: Accept Licenses
+      - name: Accept Android Licenses
         run: |
           yes | "$SDKMANAGER" --licenses || true
 
@@ -51,6 +46,18 @@ jobs:
         run: |
           "$SDKMANAGER" "platforms;android-36.1"
           "$SDKMANAGER" "build-tools;36.0.0"
+
+      - name: Generate Debug Keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore source/debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000
 
       - name: Build APK
         working-directory: source
