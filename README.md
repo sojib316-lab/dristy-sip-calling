@@ -12,10 +12,9 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](#tech-stack)
 [![SIP](https://img.shields.io/badge/SIP-Linphone%20SDK-0ea5e9?style=for-the-badge)](#features)
 [![Build APK](https://img.shields.io/github/actions/workflow/status/sojib316-lab/dristy-sip-calling/build-apk.yml?style=for-the-badge&label=APK%20Build)](https://github.com/sojib316-lab/dristy-sip-calling/actions/workflows/build-apk.yml)
-[![Latest Release](https://img.shields.io/github/v/release/sojib316-lab/dristy-sip-calling?style=for-the-badge&color=22c55e)](https://github.com/sojib316-lab/dristy-sip-calling/releases/latest)
 [![GitHub stars](https://img.shields.io/github/stars/sojib316-lab/dristy-sip-calling?style=for-the-badge&color=f59e0b)](https://github.com/sojib316-lab/dristy-sip-calling/stargazers)
 
-### [⬇️ Download the APK](https://github.com/sojib316-lab/dristy-sip-calling/releases/latest)
+### [⬇️ Download the APK](https://github.com/sojib316-lab/dristy-sip-calling/actions/workflows/build-apk.yml)
 
 **[Features](#features) · [Download](#download) · [Getting Started](#getting-started) · [Build It Yourself](#build-it-yourself) · [Tech Stack](#tech-stack)**
 
@@ -43,13 +42,14 @@
 
 ## 📥 Download
 
-1. Go to the **[latest release](https://github.com/sojib316-lab/dristy-sip-calling/releases/latest)**.
-2. Download **`Dristy-SIP-Calling.apk`**.
-3. Install it on your Android phone (**Android 8.0 / API 26 or newer**). Android may ask you to allow installs from your browser or file manager the first time.
+1. Open the **[Actions tab](https://github.com/sojib316-lab/dristy-sip-calling/actions/workflows/build-apk.yml)**.
+2. Click the latest successful **Dristy SIP APK Builder** run.
+3. Download the **`Dristy-SIP-Calling-APK`** artifact and unzip it.
+4. Install `app-debug.apk` on your Android phone (**Android 8.0 / API 26 or newer**). Android may ask you to allow installs from your browser or file manager the first time.
 
 > This is a **debug build** signed with a debug keystore — ideal for testing and personal use.
 
-Every push automatically builds a fresh APK with GitHub Actions and publishes it as a new release, so the download above is always the latest version. ✅
+Every push automatically builds a fresh APK with GitHub Actions, so the artifact above is always the latest version. ✅
 
 ---
 
@@ -100,7 +100,7 @@ Run the tests with:
 - **Telecom:** Jetpack Core-Telecom (`androidx.core:core-telecom`)
 - **Storage:** Room database (accounts, call history, contacts, settings)
 - **Security:** Android Keystore AES-256-GCM password encryption
-- **CI/CD:** GitHub Actions — automatic APK build & release on every push
+- **CI/CD:** GitHub Actions — automatic APK build on every push
 - **Minimum Android:** 8.0 (API 26) · **Target SDK:** 36 · **Version:** 1.0.0
 
 ---
